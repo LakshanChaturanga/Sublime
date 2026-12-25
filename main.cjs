@@ -1,8 +1,10 @@
-const { app, BrowserWindow, Menu } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain } = require('electron');
 const path = require('path');
 
+let mainWindow = null;
+
 function createWindow() {
-  const win = new BrowserWindow({
+  mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
     minWidth: 900,
@@ -13,6 +15,7 @@ function createWindow() {
     backgroundColor: '#071018',
     autoHideMenuBar: true,
     webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
     },
@@ -20,20 +23,25 @@ function createWindow() {
 
   Menu.setApplicationMenu(null);
 
-  // F11 toggles fullscreen, Esc leaves it
-  win.webContents.on('before-input-event', (event, input) => {
-    if (input.type !== 'keyDown') return;
-    if (input.key === 'F11') {
-      win.setFullScreen(!win.isFullScreen());
-      event.preventDefault();
-    } else if (input.key === 'Escape' && win.isFullScreen()) {
-      win.setFullScreen(false);
+  // F11 toggles fullscreen. Esc is used by the in-game menu.
+  mainWindow.webContents.on('before-input-event', (event, input) => {
+    if (input.type === 'keyDown' && input.key === 'F11') {
+      mainWindow.setFullScreen(!mainWindow.isFullScreen());
       event.preventDefault();
     }
   });
 
-  win.loadFile(path.join(__dirname, 'Sublime.html'));
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+
+  mainWindow.loadFile(path.join(__dirname, 'Sublime.html'));
 }
+
+ipcMain.on('sublime:quit', () => app.quit());
+ipcMain.on('sublime:fullscreen', () => {
+  if (mainWindow) mainWindow.setFullScreen(!mainWindow.isFullScreen());
+});
 
 app.whenReady().then(() => {
   createWindow();

@@ -1,6 +1,6 @@
 {
   "name": "sublime-pc",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Sublime — Calm Interactive Musical Worlds for PC. Created by Lakshan Chaturanga.",
   "author": "Lakshan Chaturanga",
   "homepage": "https://sublime.lakshanchaturanga.dev",
@@ -19,6 +19,7 @@
     },
     "files": [
       "main.cjs",
+      "preload.cjs",
       "Sublime.html",
       "icon.png",
       "icon.ico",

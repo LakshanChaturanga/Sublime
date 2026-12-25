@@ -8,5 +8,5 @@ if errorlevel 1 (
   exit /b 1
 )
 call npm run build:win
-echo Done! Check the "release" folder for Sublime-Setup-1.0.0.exe
+echo Done! Check the "release" folder for Sublime-Setup-1.1.0.exe
 pause

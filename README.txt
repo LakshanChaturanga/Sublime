@@ -23,14 +23,20 @@ BUILD NATIVE WINDOWS .EXE LOCALLY (OPTIONAL)
 --------------------------------------------
 1. Install Node.js (https://nodejs.org) if you don't have it yet.
 2. Double-click "Build-Windows-EXE.bat" (or run "npm install && npm run build:win").
-3. Your standalone installer "Sublime-Setup-1.0.0.exe" will be created inside release/.
+3. Your standalone installer "Sublime-Setup-1.1.0.exe" will be created inside release/.
 
 CONTROLS
 --------
 - Touch / Click / Drag on the canvas to play beats and interact with each world.
-- Keys 1 - 5 : Switch between the 5 musical worlds.
-- Keys A - K : Play notes on your PC keyboard.
-- Space      : Toggle background auto-melody.
-- M          : Mute / Unmute sound.
-- H          : Hide or show the on-screen controls.
-- F11        : Toggle fullscreen (the PC app starts in fullscreen; Esc exits it).
+- Keys 1 - 9, 0 : Switch between the 10 musical worlds (0 = Deep Ocean).
+- Keys A - K    : Play notes on your PC keyboard.
+- Esc           : Open the menu (worlds, sound, volume, fullscreen, Quit to Desktop).
+- Space         : Toggle background auto-melody.
+- M             : Mute / Unmute sound.
+- H             : Hide or show the on-screen controls.
+- F11           : Toggle fullscreen (the PC app starts in fullscreen).
+
+WORLDS
+------
+1 Jungle Rain, 2 Lotus Lake, 3 EDM City, 4 Storm Boat, 5 Falling Leaf,
+6 Aurora Snow, 7 Cosmic Drift, 8 Sakura Dusk, 9 Desert Night, 0 Deep Ocean.
