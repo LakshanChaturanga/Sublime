@@ -32,4 +32,5 @@ CONTROLS
 - Keys A - K : Play notes on your PC keyboard.
 - Space      : Toggle background auto-melody.
 - M          : Mute / Unmute sound.
-- H          : Toggle Zen fullscreen mode.
+- H          : Hide or show the on-screen controls.
+- F11        : Toggle fullscreen (the PC app starts in fullscreen; Esc exits it).
